@@ -1,0 +1,315 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0c0908;
+  --bg-surface: #15100e;
+  --text-cream: #f7f1e7;
+  --text-muted: rgba(247, 241, 231, 0.68);
+  --border-subtle: rgba(247, 241, 231, 0.14);
+  --gold: #e6a84c;
+  --font-display: 'Syne', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--text-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-cream);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.media-cover-safe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+/* Infinite marquee for menu ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Responsive Navigation */
+.nav-links-desktop {
+  display: none;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.nav-mobile-toggle {
+  display: grid;
+  place-items: center;
+}
+
+.nav-brand-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 132px;
+}
+
+/* Mobile-first Dish Carousel: fit everything cleanly in ~1 viewport */
+.carousel-section {
+  min-height: 100svh;
+  padding: 4.4rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.carousel-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 1320px;
+  margin: auto;
+}
+
+.dish-visual-stage {
+  order: 1;
+  position: relative;
+  height: clamp(205px, 31svh, 280px);
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.dish-plate-wrap {
+  width: clamp(168px, 46vw, 235px);
+}
+
+.dish-info-col {
+  order: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dish-desc-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .nav-links-desktop {
+    display: flex;
+  }
+  .nav-mobile-toggle {
+    display: none;
+  }
+  .nav-brand-label {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    max-width: none;
+  }
+  .carousel-section {
+    padding: 5.5rem 1.5rem 2rem;
+  }
+  .carousel-stage {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2rem;
+  }
+  .dish-info-col {
+    order: 1;
+    margin: 0;
+  }
+  .dish-visual-stage {
+    order: 2;
+    height: clamp(380px, 54vh, 560px);
+  }
+  .dish-plate-wrap {
+    width: min(38vw, 430px);
+  }
+  .dish-desc-clamp {
+    display: block;
+    overflow: visible;
+  }
+}
+
+@keyframes dishInfoEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dish-info-enter {
+  animation: dishInfoEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plateEnterNext {
+  from {
+    opacity: 0;
+    transform: translate3d(38px, 0, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes plateEnterPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-38px, 0, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ingPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.plate-enter-next {
+  animation: plateEnterNext 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.plate-enter-prev {
+  animation: plateEnterPrev 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ing-pop-in {
+  animation: ingPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pure GPU CSS 3D orbital halo for mobile (zero WebGL overhead while swiping) */
+.mobile-halo-3d {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 800px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes haloSpinA {
+  from {
+    transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes haloSpinB {
+  from {
+    transform: rotateX(-58deg) rotateY(22deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(-58deg) rotateY(22deg) rotateZ(0deg);
+  }
+}
+
+.mobile-halo-ring-a,
+.mobile-halo-ring-b {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.mobile-halo-ring-a {
+  width: min(64vw, 240px);
+  height: min(64vw, 240px);
+  border: 1.5px solid var(--halo-color, #ffd166);
+  opacity: 0.35;
+  animation: haloSpinA 16s linear infinite;
+}
+
+.mobile-halo-ring-b {
+  width: min(52vw, 195px);
+  height: min(52vw, 195px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  animation: haloSpinB 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .dish-info-enter,
+  .plate-enter-next,
+  .plate-enter-prev,
+  .ing-pop-in,
+  .mobile-halo-ring-a,
+  .mobile-halo-ring-b {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
